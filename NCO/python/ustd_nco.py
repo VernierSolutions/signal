@@ -30,12 +30,32 @@ def gen_lut(depth, sfdr):
 
 def phase_calc(FS, F, depth):
     step = (2**depth-1) * F / FS
-    if step < 1:
-        diff_phase = np.round(1/step)
-    else:
-        diff_phase = np.round(step)
-    return diff_phase
-        
+    return np.round(step)
+    # if step < 1:
+    #     diff_phase = np.floor(1/step)
+    # else:
+    #     diff_phase = np.round(step)
+    # return diff_phase
+
+def NCO_std(FS, F, sfdr):
+    
+    depth_lut = 14
+    depth_acc = 32
+    
+    nco_lut  = gen_lut(depth_lut, sfdr)
+    step_acc = phase_calc(FS, F, depth_acc)
+    
+    phase_acc = 0
+    
+    start = 0
+    stop  = 2*FS
+    num   = int(2 * FS/step_acc)
+    int_range = depth_acc - depth_lut
+    array_acc = np.linspace(start, stop, num).astype(np.int32)
+    int_array_acc = array_acc >> int_range
+    
+    tone = nco_lut[0][int_array_acc]
+    return tone
     
 
 def taylor(fx, x, points):
@@ -63,7 +83,7 @@ def taylor(fx, x, points):
 #            Tone Gen              #
 ####################################
 FS      = 150e6
-F       = 3e6
+F       = 1
 samples = 2
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% #
@@ -77,34 +97,40 @@ cos_sin_lut = gen_lut(depth, sfdr)
 #             Phase Test           #
 ####################################
 depth = 16
-phase = phase_calc(48e3, 3, 14)
+phase = phase_calc(150e6, 1, 14)
 
+
+# %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% #
+#           Std NCO Test           #
+####################################
+tone = NCO_std(FS, 3e3, sfdr)
+plt.plot(tone)
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% #
 #            Taylor Test           #
 ####################################
-fx     = 'cos(x)'
-x      = np.pi/4
-points = 5
+# fx     = 'cos(x)'
+# x      = np.pi/4
+# points = 5
 
-taylor_series = taylor(fx, x, points)
-print(taylor_series)
+# taylor_series = taylor(fx, x, points)
+# print(taylor_series)
 
-taylor_res = taylor_series.subs({x_sym: x})
-teor_res   = np.cos(x)
-error      = abs(taylor_res - teor_res)
-print(error)
+# taylor_res = taylor_series.subs({x_sym: x})
+# teor_res   = np.cos(x)
+# error      = abs(taylor_res - teor_res)
+# print(error)
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% #
 #            Tone Gen              #
 ####################################
-start = 0
-stop  = samples/F
-step  = 1/FS
+# start = 0
+# stop  = samples/F
+# step  = 1/FS
 
 # t = np.linspace(0, samples/F, samples*int(FS/F))
-t = np.arange(start, stop, step)
-tone = np.cos(2*np.pi*F*t)
+# t = np.arange(start, stop, step)
+# tone = np.cos(2*np.pi*F*t)
 
 # plt.grid()
 # plt.plot(tone)
