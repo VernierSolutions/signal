@@ -15,9 +15,10 @@ sp.init_printing(use_unicode=True)
 fx_map  = ['cos(x)', 'sin(x)']
 fx_syms = [sp.cos(x_sym), sp.sin(x_sym)]
 
-def gen_lut(depth, sfdr):
+def gen_lut(depth, snr):
+    # 6.02 dB for each bit for SNR
     db_bit = 20*np.log10(2)
-    nbits  = np.ceil(sfdr/ db_bit)
+    nbits  = np.ceil(snr/ db_bit)
     
     start = 0
     stop = 2*np.pi
@@ -27,36 +28,33 @@ def gen_lut(depth, sfdr):
     sin_lut = np.round((2**(nbits-1)) * np.sin(t))
     return [cos_lut, sin_lut]
 
-def phase_calc(FS, F, depth):
-    step = (2**depth-1) * F / FS
-    return np.uint32(np.round(step))
-
-def NCO_std(FS, F, sfdr):
-    
-    depth_lut = 14 # 2**14
-    depth_acc = 32 # 2**32
+def NCO_std(FS, F, snr):
     
     # Gen Sin/Cos LUT
-    nco_lut  = gen_lut(depth_lut, sfdr)
+    B_lut = 14 # LUT bits
+    nco_lut = gen_lut(B_lut, snr)
+    
     # Calculate phase step acc
-    step_acc = phase_calc(FS, F, depth_acc)
+    B_acc = 32 # Phase acc. bits
+    delta_phase = np.uint32(np.floor((2**B_acc) * (F/FS)))
+    
+    delta_f = FS / (2**B_acc)
+    f_out = FS * delta_phase/(2**B_acc)
     
     # Calculate how many bits of integer and decimal part
-    int_range = depth_acc - depth_lut
+    int_range = B_acc - B_lut
     
     # Gen idx for LUT addressing
     start = 0
-    stop  = 2 * FS/F
-    if stop < 2**16:
-        stop = 2**16
-    else:
-        stop = 2**np.ceil(np.log2(stop))
-            
+    stop = FS / 1
     idx_acc = np.arange(start, stop, 1).astype(np.uint32)
-    idx_lut = (step_acc * idx_acc) >> int_range
+    idx_lut = (delta_phase * idx_acc) >> int_range
     
     # Reading LUT for tone generation
-    tone = nco_lut[0][idx_lut]
+    tone = nco_lut[1][idx_lut]
+    
+    print("Frequency out    = %.3e" % f_out)
+    print("Delta frequenycy = %.3e" % delta_f)
     return tone
     
 
