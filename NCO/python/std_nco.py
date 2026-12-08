@@ -15,24 +15,24 @@ sp.init_printing(use_unicode=True)
 fx_map  = ['cos(x)', 'sin(x)']
 fx_syms = [sp.cos(x_sym), sp.sin(x_sym)]
 
-def gen_lut(depth, snr):
-    # 6.02 dB for each bit for SNR
-    db_bit = 20*np.log10(2)
-    nbits  = np.ceil(snr/ db_bit)
+def gen_lut(depth):
+    
     
     start = 0
     stop = 2*np.pi
     num  = int(2**depth)
     t = np.linspace(start, stop, num)
-    cos_lut = np.round((2**(nbits-1)) * np.cos(t))
-    sin_lut = np.round((2**(nbits-1)) * np.sin(t))
+    cos_lut = np.round((2**(depth-1)) * np.cos(t))
+    sin_lut = np.round((2**(depth-1)) * np.sin(t))
     return [cos_lut, sin_lut]
 
 def NCO_std(FS, F, snr):
     
+    # 6.02 dB for each bit for SNR
+    db_bit = 20*np.log10(2)
     # Gen Sin/Cos LUT
-    B_lut = 14 # LUT bits
-    nco_lut = gen_lut(B_lut, snr)
+    B_lut  = np.ceil(snr/ db_bit)
+    nco_lut = gen_lut(B_lut)
     
     # Calculate phase step acc
     B_acc = 32 # Phase acc. bits
@@ -42,7 +42,7 @@ def NCO_std(FS, F, snr):
     f_out = FS * delta_phase/(2**B_acc)
     
     # Calculate how many bits of integer and decimal part
-    int_range = B_acc - B_lut
+    int_range = int(B_acc - B_lut)
     
     # Gen idx for LUT addressing
     start = 0
