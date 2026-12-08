@@ -11,6 +11,14 @@ from numpy.fft import fft, fftshift, fftfreq, rfft
 from matplotlib import pyplot as plt
 from scipy.signal import windows
 
+# Library for generate a PBSR with Galois LSFR
+from PNn import c_galois_lfsr
+
+def gen_psbr(l, taps, seed):
+    psbr = c_galois_lfsr(l, taps, seed)
+    return psbr
+
+
 def calc_sfdr(signal, fs, guard_bins=5):
     n = len(signal)
     win = windows.blackmanharris(n)
@@ -34,18 +42,18 @@ def calc_sfdr(signal, fs, guard_bins=5):
 # Just a helper function to plot the FFT and temporal signal
 def print_fft(FS, F, signal):
     
-    t_axis = np.linspace(0, len(signal)/FS, len(signal))
+    t_axis = np.linspace(0, len(signal) / FS, len(signal))
     
     flat_top = windows.flattop(len(signal))
     signal = signal * flat_top
     
-    fft_y = 20*np.log10(abs(fftshift(fft(signal))))
+    fft_y = 20 * np.log10(abs(fftshift(fft(signal*flat_top))))
     fft_x = fftshift(fftfreq(len(signal), d=1 / FS))
     
     
-    max_left  = int(np.argmax(fft_y[0:int(len(fft_y)/2)]))
-    max_right = np.argmax(fft_y[int(len(fft_y)/2):int(len(fft_y))])
-    max_right = int(max_right + len(fft_y)/2)
+    max_left  = int(np.argmax(fft_y[0:int(len(fft_y) / 2)]))
+    max_right = np.argmax(fft_y[int(len(fft_y) /2):int(len(fft_y))])
+    max_right = int(max_right + len(fft_y) / 2)
     
     f1 = fft_x[max_left]
     f2 = fft_x[max_right]

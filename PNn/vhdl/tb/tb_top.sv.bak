@@ -1,0 +1,86 @@
+`timescale 1ns / 1ps
+
+// Importamos el paquete de utilidades
+import utils_pkg::*;
+
+module tb_top;
+
+    // Parámetros
+    parameter int DATA_WIDTH = 9;
+    
+    // Señales internas
+    logic clk;
+    logic reset;
+    logic load;
+    logic ND; // Asegúrate de usar mayúsculas/minúsculas según tu diseño
+    logic [DATA_WIDTH-1:0] s_config;
+    logic [DATA_WIDTH-1:0] data_out;
+    logic [DATA_WIDTH-1:0] cnt;
+    logic finish, rst_cnt;
+    // Configuración de frecuencias
+    localparam int CLK_FREQ = 100_000_000;
+    localparam int TARGET_FREQ = 100_000_000; 
+
+    // 1. Generador de reloj (Periodo 10ns)
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    // Instanciación del contador
+    contador #(.WIDTH(DATA_WIDTH)) 
+    contador_inst 
+    (
+        .clk      (clk),
+        .reset    (reset),     // Asíncrono a nivel alto
+        .load     (load),      // Prioridad sobre el conteo
+        .nd       (ND),        // Habilita el incremento
+        .data_in  (9'b0),      // Valor inicial de carga
+        .count    (cnt)
+    );
+    
+    // 2. Instanciación del módulo VHDL
+    // Asegúrate de que el nombre 'datapath' coincida con la entidad VHDL
+    datapath #(.WIDTH(DATA_WIDTH)) 
+    dut_inst 
+    (
+        .clk      (clk),
+        .reset    (reset),
+        .load     (load),
+        .nd       (ND),          // Conectado a la señal ND declarada arriba
+        .seed     (9'b010101011),
+        .s_config (s_config),
+        .data_out (data_out),
+        .finish   (finish)
+    );
+
+    // 3. Bloque de estímulos
+    initial begin
+        rst_cnt = reset && finish;
+        // Valores iniciales
+        reset = 1'b1;
+        load  = 1'b0;
+        s_config = '0;
+
+        // Reset activo (asumiendo reset activo en bajo según uso anterior)
+        #20ns;
+        reset = 1'b0;
+        
+        // Lanzamos el generador de pulsos en paralelo
+        fork
+            utils_pkg::gen_nd(CLK_FREQ, TARGET_FREQ, clk, ND);
+        join_none
+
+        // Estímulos principales
+        #50ns;
+        load = 1'b1;
+        s_config = 9'b000100000;
+        
+        #100ns;
+        load = 1'b0;
+        
+        // Tiempo suficiente para observar actividad
+        #500ns;
+        $display("Simulación finalizada.");
+        $finish;
+    end
+
+endmodule
