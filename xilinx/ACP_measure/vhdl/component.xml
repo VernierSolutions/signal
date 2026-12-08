@@ -1,0 +1,815 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:xilinx="http://www.xilinx.com" xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <spirit:vendor>teltronic.es</spirit:vendor>
+  <spirit:library>user</spirit:library>
+  <spirit:name>ACP_measure</spirit:name>
+  <spirit:version>1.0</spirit:version>
+  <spirit:busInterfaces>
+    <spirit:busInterface>
+      <spirit:name>rst</spirit:name>
+      <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="reset" spirit:version="1.0"/>
+      <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="reset_rtl" spirit:version="1.0"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap>
+          <spirit:logicalPort>
+            <spirit:name>RST</spirit:name>
+          </spirit:logicalPort>
+          <spirit:physicalPort>
+            <spirit:name>rst</spirit:name>
+          </spirit:physicalPort>
+        </spirit:portMap>
+      </spirit:portMaps>
+      <spirit:parameters>
+        <spirit:parameter>
+          <spirit:name>POLARITY</spirit:name>
+          <spirit:value spirit:id="BUSIFPARAM_VALUE.RST.POLARITY">ACTIVE_HIGH</spirit:value>
+        </spirit:parameter>
+      </spirit:parameters>
+    </spirit:busInterface>
+    <spirit:busInterface>
+      <spirit:name>clk</spirit:name>
+      <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="clock" spirit:version="1.0"/>
+      <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="clock_rtl" spirit:version="1.0"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap>
+          <spirit:logicalPort>
+            <spirit:name>CLK</spirit:name>
+          </spirit:logicalPort>
+          <spirit:physicalPort>
+            <spirit:name>clk</spirit:name>
+          </spirit:physicalPort>
+        </spirit:portMap>
+      </spirit:portMaps>
+      <spirit:parameters>
+        <spirit:parameter>
+          <spirit:name>ASSOCIATED_RESET</spirit:name>
+          <spirit:value spirit:id="BUSIFPARAM_VALUE.CLK.ASSOCIATED_RESET">rst</spirit:value>
+        </spirit:parameter>
+      </spirit:parameters>
+    </spirit:busInterface>
+  </spirit:busInterfaces>
+  <spirit:model>
+    <spirit:views>
+      <spirit:view>
+        <spirit:name>xilinx_anylanguagesynthesis</spirit:name>
+        <spirit:displayName>Synthesis</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:synthesis</spirit:envIdentifier>
+        <spirit:language>VHDL</spirit:language>
+        <spirit:modelName>ACP_measure</spirit:modelName>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_xilinx_com_ip_floating_point_7_1__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_xilinx_com_ip_fir_compiler_7_2__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_xilinx_com_ip_dsp_macro_1_0__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_xilinx_com_ip_dds_compiler_6_0__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_xilinx_com_ip_cmpy_6_0__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagesynthesis_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>daade20a</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+      <spirit:view>
+        <spirit:name>xilinx_anylanguagebehavioralsimulation</spirit:name>
+        <spirit:displayName>Simulation</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:simulation</spirit:envIdentifier>
+        <spirit:language>VHDL</spirit:language>
+        <spirit:modelName>ACP_measure</spirit:modelName>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_floating_point_7_1__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_fir_compiler_7_2__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_dsp_macro_1_0__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_dds_compiler_6_0__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_cmpy_6_0__ref_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_anylanguagebehavioralsimulation_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>daade20a</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+      <spirit:view>
+        <spirit:name>xilinx_testbench</spirit:name>
+        <spirit:displayName>Test Bench</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:simulation.testbench</spirit:envIdentifier>
+        <spirit:modelName>TB_ACP</spirit:modelName>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_testbench_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>b21746d8</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+      <spirit:view>
+        <spirit:name>xilinx_xpgui</spirit:name>
+        <spirit:displayName>UI Layout</spirit:displayName>
+        <spirit:envIdentifier>:vivado.xilinx.com:xgui.ui</spirit:envIdentifier>
+        <spirit:fileSetRef>
+          <spirit:localName>xilinx_xpgui_view_fileset</spirit:localName>
+        </spirit:fileSetRef>
+        <spirit:parameters>
+          <spirit:parameter>
+            <spirit:name>viewChecksum</spirit:name>
+            <spirit:value>f0ae4cc8</spirit:value>
+          </spirit:parameter>
+        </spirit:parameters>
+      </spirit:view>
+    </spirit:views>
+    <spirit:ports>
+      <spirit:port>
+        <spirit:name>clk</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>rst</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>nd</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>IQ</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:vector>
+            <spirit:left spirit:format="long">63</spirit:left>
+            <spirit:right spirit:format="long">0</spirit:right>
+          </spirit:vector>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic_vector</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>beta0</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:vector>
+            <spirit:left spirit:format="long">31</spirit:left>
+            <spirit:right spirit:format="long">0</spirit:right>
+          </spirit:vector>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic_vector</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>beta1</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
+          <spirit:vector>
+            <spirit:left spirit:format="long">31</spirit:left>
+            <spirit:right spirit:format="long">0</spirit:right>
+          </spirit:vector>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic_vector</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>nd_out</spirit:name>
+        <spirit:wire>
+          <spirit:direction>out</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>Pn_noMixed</spirit:name>
+        <spirit:wire>
+          <spirit:direction>out</spirit:direction>
+          <spirit:vector>
+            <spirit:left spirit:format="long">31</spirit:left>
+            <spirit:right spirit:format="long">0</spirit:right>
+          </spirit:vector>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic_vector</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>Pn_Mixed</spirit:name>
+        <spirit:wire>
+          <spirit:direction>out</spirit:direction>
+          <spirit:vector>
+            <spirit:left spirit:format="long">31</spirit:left>
+            <spirit:right spirit:format="long">0</spirit:right>
+          </spirit:vector>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic_vector</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+    </spirit:ports>
+  </spirit:model>
+  <spirit:fileSets>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>src/12p5K_3000_coefs.coe</spirit:name>
+        <spirit:userFileType>coe</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/8p5K_3000_coefs.coe</spirit:name>
+        <spirit:userFileType>coe</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/IQ_sum/IQ_sum.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Pow_stimator_noMixed/IQ_sum_inst</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Pow/Pow.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Pow_stimator_noMixed/I_pow_inst</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Fixed_2_Float/Fixed_2_Float.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Pow_stimator_noMixed/Fixed_2_Float_I</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Fir_12p5K/Fir_12p5K.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Fir_Filter_noMixed/Fir_12p5K_I</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Mixer_DSP/Mixer_DSP.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Mixer_inst/Mixer_I</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/nco/nco.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Mixer_inst/nco_inst</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/cmpy_0/cmpy_0.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Mixer_inst/ComplexMultiplier</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Hw.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Fir_Filter.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Help.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Mixer.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Pow_stimator.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/ShiftRegisterLut.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/ACP_measure.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>CHECKSUM_4d41a260</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_xilinx_com_ip_floating_point_7_1__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xsi:type="xilinx:componentRefType" xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="floating_point" xilinx:version="7.1">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_xilinx_com_ip_fir_compiler_7_2__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="fir_compiler" xilinx:version="7.2">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_xilinx_com_ip_dsp_macro_1_0__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="dsp_macro" xilinx:version="1.0">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_xilinx_com_ip_dds_compiler_6_0__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="dds_compiler" xilinx:version="6.0">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagesynthesis_xilinx_com_ip_cmpy_6_0__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="cmpy" xilinx:version="6.0">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>src/12p5K_3000_coefs.coe</spirit:name>
+        <spirit:userFileType>coe</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/8p5K_3000_coefs.coe</spirit:name>
+        <spirit:userFileType>coe</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/IQ_sum/IQ_sum.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Pow_stimator_noMixed/IQ_sum_inst</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Pow/Pow.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Pow_stimator_noMixed/I_pow_inst</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Fixed_2_Float/Fixed_2_Float.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Pow_stimator_noMixed/Fixed_2_Float_I</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Fir_12p5K/Fir_12p5K.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Fir_Filter_noMixed/Fir_12p5K_I</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Mixer_DSP/Mixer_DSP.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Mixer_inst/Mixer_I</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/nco/nco.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Mixer_inst/nco_inst</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/cmpy_0/cmpy_0.xci</spirit:name>
+        <spirit:userFileType>xci</spirit:userFileType>
+        <spirit:userFileType>CELL_NAME_Mixer_inst/ComplexMultiplier</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Hw.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Fir_Filter.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Help.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Mixer.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/Pow_stimator.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/ShiftRegisterLut.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/work/ACP_measure.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_floating_point_7_1__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="floating_point" xilinx:version="7.1">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_fir_compiler_7_2__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="fir_compiler" xilinx:version="7.2">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_dsp_macro_1_0__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="dsp_macro" xilinx:version="1.0">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_dds_compiler_6_0__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="dds_compiler" xilinx:version="6.0">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_cmpy_6_0__ref_view_fileset</spirit:name>
+      <spirit:vendorExtensions>
+        <xilinx:subCoreRef>
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="cmpy" xilinx:version="6.0">
+            <xilinx:mode xilinx:name="create_mode"/>
+          </xilinx:componentRef>
+        </xilinx:subCoreRef>
+      </spirit:vendorExtensions>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_testbench_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>src/work/TB_ACP.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_testbench</spirit:userFileType>
+        <spirit:logicalName>work</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/TB_Pow_stimator_behav.wcfg</spirit:name>
+        <spirit:fileType>unknown</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_testbench</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/TB_Mixer_behav.wcfg</spirit:name>
+        <spirit:fileType>unknown</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_testbench</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/TB_ACP_behav.wcfg</spirit:name>
+        <spirit:fileType>unknown</spirit:fileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_testbench</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/samples.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/I_decimate.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/I_samples.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Q_samples.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/Q_decimate.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/sin.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>src/cos.dat</spirit:name>
+        <spirit:userFileType>data</spirit:userFileType>
+        <spirit:userFileType>IMPORTED_FILE</spirit:userFileType>
+        <spirit:userFileType>USED_IN_simulation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
+    </spirit:fileSet>
+    <spirit:fileSet>
+      <spirit:name>xilinx_xpgui_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>xgui/ACP_measure_v1_0.tcl</spirit:name>
+        <spirit:fileType>tclSource</spirit:fileType>
+        <spirit:userFileType>CHECKSUM_f0ae4cc8</spirit:userFileType>
+        <spirit:userFileType>XGUI_VERSION_2</spirit:userFileType>
+      </spirit:file>
+    </spirit:fileSet>
+  </spirit:fileSets>
+  <spirit:description>ACP_measure_v1_0</spirit:description>
+  <spirit:parameters>
+    <spirit:parameter>
+      <spirit:name>Component_Name</spirit:name>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.Component_Name" spirit:order="1">ACP_measure_v1_0</spirit:value>
+    </spirit:parameter>
+  </spirit:parameters>
+  <spirit:vendorExtensions>
+    <xilinx:coreExtensions>
+      <xilinx:supportedFamilies>
+        <xilinx:family xilinx:lifeCycle="Production">zynq</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">kintex7</xilinx:family>
+        <xilinx:family xilinx:lifeCycle="Production">kintexu</xilinx:family>
+      </xilinx:supportedFamilies>
+      <xilinx:taxonomies>
+        <xilinx:taxonomy>/UserIP</xilinx:taxonomy>
+      </xilinx:taxonomies>
+      <xilinx:displayName>ACP_measure_v1_0</xilinx:displayName>
+      <xilinx:definitionSource>package_project</xilinx:definitionSource>
+      <xilinx:coreRevision>9</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2023-01-11T11:28:22Z</xilinx:coreCreationDateTime>
+      <xilinx:tags>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@18a40f15_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@724a9a54_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@4a373b3f_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@621f76bc_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@258717b_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7a314fd9_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@38879377_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3a578c9f_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@4746327d_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@4d199de_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@384c6639_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@315a6f40_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@312c1d3a_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@470b6417_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@fd2d1ee_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5ed0ea5d_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5fc02f75_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6e742e48_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@78f963a7_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@b0a16e_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2da1992_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@1f1a4153_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@63d43940_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6884028d_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@659b345c_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@71d049eb_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@500175a4_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5d887c35_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5a917ae6_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@55b4f6bb_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@65c0e4ab_ARCHIVE_LOCATION">c:/Users/druiz/Desktop/ACP/FPGA/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7f29e2a_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@55d7823d_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7362ebe8_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6f614c8a_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2de95b5c_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@40b6dd32_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@bea7729_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@596d84b1_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5b924441_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@69f9ee60_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6a9d4965_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2c22e2ea_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3ecfe237_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5ec1f4a7_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2bf91afd_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2a411a64_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@41a31c98_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@149bce2e_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@393d70d1_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@726f81bf_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@60d97dcb_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5bad6787_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@58a0ad32_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3aed4803_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@365dd356_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@69b925c3_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@652df245_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3b4ed6f6_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7b6951c_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@16cb633f_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@1f245085_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@30fc1e43_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@176b6916_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@63e4f626_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@34e46ab4_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3a647dce_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@23db091d_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@b36f65_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@419e89bf_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3d0392cf_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@4aa56efa_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@4690f7f8_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@1701961b_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@15631371_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2fb0cdcd_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@54f67e6b_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6634c476_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5db49432_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@59fd7fca_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7133ac34_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@45a5f570_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@f927953_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7dd2c838_ARCHIVE_LOCATION">/home/newtech/shared/druiz/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6e5def4_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@342efc70_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3757f961_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@76bc8cf5_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@ec0ee7a_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@491b6f24_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@1b802bb8_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@384f985_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@57aff71d_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@40d2eebd_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@73be14c7_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@6a3cdc68_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@282bbfa5_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@299c7731_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@7c032093_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2a6970b6_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@151c52a6_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@25dc9311_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@247e8bc7_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@1d819d83_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@3dbb062e_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@10eb5c54_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2acaa80b_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@5cc698ba_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@307f7577_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@61651dbf_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@2701bed4_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@4cf95160_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.df@526a6341_ARCHIVE_LOCATION">/home/newtech/shared/druiz/Trx_Rrx/RRX_PLACA/RrxPlaca/IP_Repo/ACP_measure</xilinx:tag>
+      </xilinx:tags>
+    </xilinx:coreExtensions>
+    <xilinx:packagingInfo>
+      <xilinx:xilinxVersion>2021.1</xilinx:xilinxVersion>
+      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="08ffdcac"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="f933461d"/>
+      <xilinx:checksum xilinx:scope="ports" xilinx:value="054554d5"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="bc363146"/>
+    </xilinx:packagingInfo>
+  </spirit:vendorExtensions>
+</spirit:component>

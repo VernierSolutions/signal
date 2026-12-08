@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="TB_ComplexFir_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="TB_ComplexFir" />
+            <top_module name="glbl" />
+            <top_module name="hw_complexfir" />
+            <top_module name="tb_coeffs" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="371.000001 us"></ZoomEndTime>
+      <Cursor1Time time="98.153440 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="228"></NameColumnWidth>
+      <ValueColumnWidth column_width="58"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="43" />
+   <wave_markers>
+      <marker time="1775060" label="" />
+   </wave_markers>
+   <wvobject fp_name="/TB_ComplexFir/CLK" type="logic">
+      <obj_property name="ElementShortName">CLK</obj_property>
+      <obj_property name="ObjectShortName">CLK</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/RESET" type="logic">
+      <obj_property name="ElementShortName">RESET</obj_property>
+      <obj_property name="ObjectShortName">RESET</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/cnt_ND" type="other">
+      <obj_property name="ElementShortName">cnt_ND</obj_property>
+      <obj_property name="ObjectShortName">cnt_ND</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/ND" type="logic">
+      <obj_property name="ElementShortName">ND</obj_property>
+      <obj_property name="ObjectShortName">ND</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/ND_tap" type="logic">
+      <obj_property name="ElementShortName">ND_tap</obj_property>
+      <obj_property name="ObjectShortName">ND_tap</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/ND" type="logic">
+      <obj_property name="ElementShortName">ND</obj_property>
+      <obj_property name="ObjectShortName">ND</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/RDY" type="logic">
+      <obj_property name="ElementShortName">RDY</obj_property>
+      <obj_property name="ObjectShortName">RDY</obj_property>
+   </wvobject>
+   <wvobject fp_name="group45" type="group">
+      <obj_property name="label">MIX IQ</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XrHr" type="array">
+         <obj_property name="ElementShortName">XrHr[23:0]</obj_property>
+         <obj_property name="ObjectShortName">XrHr[23:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+         <obj_property name="radix_fractionWidth">23</obj_property>
+         <obj_property name="radix_otherWidth">0</obj_property>
+         <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+         <obj_property name="CellHeight">100</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XrHi" type="array">
+         <obj_property name="ElementShortName">XrHi[23:0]</obj_property>
+         <obj_property name="ObjectShortName">XrHi[23:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+         <obj_property name="radix_fractionWidth">23</obj_property>
+         <obj_property name="radix_otherWidth">0</obj_property>
+         <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+         <obj_property name="CellHeight">100</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XiHr" type="array">
+         <obj_property name="ElementShortName">XiHr[23:0]</obj_property>
+         <obj_property name="ObjectShortName">XiHr[23:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+         <obj_property name="radix_fractionWidth">23</obj_property>
+         <obj_property name="radix_otherWidth">0</obj_property>
+         <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+         <obj_property name="CellHeight">100</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XiHi" type="array">
+         <obj_property name="ElementShortName">XiHi[23:0]</obj_property>
+         <obj_property name="ObjectShortName">XiHi[23:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+         <obj_property name="radix_fractionWidth">23</obj_property>
+         <obj_property name="radix_otherWidth">0</obj_property>
+         <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+         <obj_property name="CellHeight">100</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/I_in" type="array">
+         <obj_property name="ElementShortName">I_in[23:0]</obj_property>
+         <obj_property name="ObjectShortName">I_in[23:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+         <obj_property name="radix_fractionWidth">23</obj_property>
+         <obj_property name="radix_otherWidth">0</obj_property>
+         <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/Q_in" type="array">
+         <obj_property name="ElementShortName">Q_in[23:0]</obj_property>
+         <obj_property name="ObjectShortName">Q_in[23:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+         <obj_property name="radix_fractionWidth">23</obj_property>
+         <obj_property name="radix_otherWidth">0</obj_property>
+         <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ" type="array">
+         <obj_property name="ElementShortName">DOUT_IQ[47:0]</obj_property>
+         <obj_property name="ObjectShortName">DOUT_IQ[47:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group70" type="group">
+      <obj_property name="label">Load Coeffs</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fsm_actual" type="other">
+         <obj_property name="ElementShortName">fsm_actual</obj_property>
+         <obj_property name="ObjectShortName">fsm_actual</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/WEA" type="array">
+         <obj_property name="ElementShortName">WEA[0:0]</obj_property>
+         <obj_property name="ObjectShortName">WEA[0:0]</obj_property>
+         <obj_property name="isExpanded"></obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/ADDRA" type="array">
+         <obj_property name="ElementShortName">ADDRA[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ADDRA[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/coeff_real" type="array">
+         <obj_property name="ElementShortName">coeff_real[15:0]</obj_property>
+         <obj_property name="ObjectShortName">coeff_real[15:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/coeff_imag" type="array">
+         <obj_property name="ElementShortName">coeff_imag[15:0]</obj_property>
+         <obj_property name="ObjectShortName">coeff_imag[15:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/addr_pl" type="array">
+         <obj_property name="ElementShortName">addr_pl[7:0]</obj_property>
+         <obj_property name="ObjectShortName">addr_pl[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/ena_cnt_addr" type="logic">
+         <obj_property name="ElementShortName">ena_cnt_addr</obj_property>
+         <obj_property name="ObjectShortName">ena_cnt_addr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/coeff_out" type="array">
+         <obj_property name="ElementShortName">coeff_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">coeff_out[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/ADDRA_HOST" type="array">
+         <obj_property name="ElementShortName">ADDRA_HOST[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ADDRA_HOST[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/addra_mux" type="array">
+         <obj_property name="ElementShortName">addra_mux[7:0]</obj_property>
+         <obj_property name="ObjectShortName">addra_mux[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group625" type="group">
+      <obj_property name="label">RAM COEFFS</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/mem_coeffs_inst/clka" type="logic">
+         <obj_property name="ElementShortName">clka</obj_property>
+         <obj_property name="ObjectShortName">clka</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/mem_coeffs_inst/ena" type="logic">
+         <obj_property name="ElementShortName">ena</obj_property>
+         <obj_property name="ObjectShortName">ena</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/mem_coeffs_inst/wea" type="array">
+         <obj_property name="ElementShortName">wea[0:0]</obj_property>
+         <obj_property name="ObjectShortName">wea[0:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/mem_coeffs_inst/addra" type="array">
+         <obj_property name="ElementShortName">addra[7:0]</obj_property>
+         <obj_property name="ObjectShortName">addra[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/mem_coeffs_inst/dina" type="array">
+         <obj_property name="ElementShortName">dina[31:0]</obj_property>
+         <obj_property name="ObjectShortName">dina[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/mem_coeffs_inst/douta" type="array">
+         <obj_property name="ElementShortName">douta[31:0]</obj_property>
+         <obj_property name="ObjectShortName">douta[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/s_axis_config_tvalid_real" type="logic">
+      <obj_property name="ElementShortName">s_axis_config_tvalid_real</obj_property>
+      <obj_property name="ObjectShortName">s_axis_config_tvalid_real</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/s_axis_config_tvalid_imag" type="logic">
+      <obj_property name="ElementShortName">s_axis_config_tvalid_imag</obj_property>
+      <obj_property name="ObjectShortName">s_axis_config_tvalid_imag</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/m_axis_data_tdata" type="array">
+      <obj_property name="ElementShortName">m_axis_data_tdata[95:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axis_data_tdata[95:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_data_tdata" type="array">
+      <obj_property name="ElementShortName">s_axis_data_tdata[47:0]</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tdata[47:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/imag_impulse_response" type="array">
+      <obj_property name="ElementShortName">imag_impulse_response[47:0]</obj_property>
+      <obj_property name="ObjectShortName">imag_impulse_response[47:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_data_tvalid" type="logic">
+      <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/m_axis_data_tvalid" type="logic">
+      <obj_property name="ElementShortName">m_axis_data_tvalid</obj_property>
+      <obj_property name="ObjectShortName">m_axis_data_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/ND" type="logic">
+      <obj_property name="ElementShortName">ND</obj_property>
+      <obj_property name="ObjectShortName">ND</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/COEFF_IN" type="array">
+      <obj_property name="ElementShortName">COEFF_IN[31:0]</obj_property>
+      <obj_property name="ObjectShortName">COEFF_IN[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/coeff_out" type="array">
+      <obj_property name="ElementShortName">coeff_out[31:0]</obj_property>
+      <obj_property name="ObjectShortName">coeff_out[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="group104" type="group">
+      <obj_property name="label">FIR Real</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/aclk" type="logic">
+         <obj_property name="ElementShortName">aclk</obj_property>
+         <obj_property name="ObjectShortName">aclk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_data_tvalid" type="logic">
+         <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_data_tready" type="logic">
+         <obj_property name="ElementShortName">s_axis_data_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_data_tready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_data_tdata" type="array">
+         <obj_property name="ElementShortName">s_axis_data_tdata[47:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_data_tdata[47:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_config_tvalid" type="logic">
+         <obj_property name="ElementShortName">s_axis_config_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_config_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_config_tready" type="logic">
+         <obj_property name="ElementShortName">s_axis_config_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_config_tready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_config_tdata" type="array">
+         <obj_property name="ElementShortName">s_axis_config_tdata[7:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_config_tdata[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_reload_tvalid" type="logic">
+         <obj_property name="ElementShortName">s_axis_reload_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_reload_tready" type="logic">
+         <obj_property name="ElementShortName">s_axis_reload_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_reload_tlast" type="logic">
+         <obj_property name="ElementShortName">s_axis_reload_tlast</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tlast</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_reload_tdata" type="array">
+         <obj_property name="ElementShortName">s_axis_reload_tdata[15:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tdata[15:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/m_axis_data_tvalid" type="logic">
+         <obj_property name="ElementShortName">m_axis_data_tvalid</obj_property>
+         <obj_property name="ObjectShortName">m_axis_data_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/m_axis_data_tdata" type="array">
+         <obj_property name="ElementShortName">m_axis_data_tdata[95:0]</obj_property>
+         <obj_property name="ObjectShortName">m_axis_data_tdata[95:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/event_s_reload_tlast_missing" type="logic">
+         <obj_property name="ElementShortName">event_s_reload_tlast_missing</obj_property>
+         <obj_property name="ObjectShortName">event_s_reload_tlast_missing</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/event_s_reload_tlast_unexpected" type="logic">
+         <obj_property name="ElementShortName">event_s_reload_tlast_unexpected</obj_property>
+         <obj_property name="ObjectShortName">event_s_reload_tlast_unexpected</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group473" type="group">
+      <obj_property name="label">FIR IMAG</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/aclk" type="logic">
+         <obj_property name="ElementShortName">aclk</obj_property>
+         <obj_property name="ObjectShortName">aclk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_data_tvalid" type="logic">
+         <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_data_tready" type="logic">
+         <obj_property name="ElementShortName">s_axis_data_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_data_tready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_data_tdata" type="array">
+         <obj_property name="ElementShortName">s_axis_data_tdata[47:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_data_tdata[47:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_config_tvalid" type="logic">
+         <obj_property name="ElementShortName">s_axis_config_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_config_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_config_tready" type="logic">
+         <obj_property name="ElementShortName">s_axis_config_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_config_tready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_config_tdata" type="array">
+         <obj_property name="ElementShortName">s_axis_config_tdata[7:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_config_tdata[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/ena_cnt_addr" type="logic">
+         <obj_property name="ElementShortName">ena_cnt_addr</obj_property>
+         <obj_property name="ObjectShortName">ena_cnt_addr</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_reload_tvalid" type="logic">
+         <obj_property name="ElementShortName">s_axis_reload_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_reload_tready" type="logic">
+         <obj_property name="ElementShortName">s_axis_reload_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_reload_tlast" type="logic">
+         <obj_property name="ElementShortName">s_axis_reload_tlast</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tlast</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_reload_tdata" type="array">
+         <obj_property name="ElementShortName">s_axis_reload_tdata[15:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_reload_tdata[15:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/m_axis_data_tvalid" type="logic">
+         <obj_property name="ElementShortName">m_axis_data_tvalid</obj_property>
+         <obj_property name="ObjectShortName">m_axis_data_tvalid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/m_axis_data_tdata" type="array">
+         <obj_property name="ElementShortName">m_axis_data_tdata[95:0]</obj_property>
+         <obj_property name="ObjectShortName">m_axis_data_tdata[95:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/event_s_reload_tlast_missing" type="logic">
+         <obj_property name="ElementShortName">event_s_reload_tlast_missing</obj_property>
+         <obj_property name="ObjectShortName">event_s_reload_tlast_missing</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/event_s_reload_tlast_unexpected" type="logic">
+         <obj_property name="ElementShortName">event_s_reload_tlast_unexpected</obj_property>
+         <obj_property name="ObjectShortName">event_s_reload_tlast_unexpected</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/real_impulse_response" type="array">
+      <obj_property name="ElementShortName">real_impulse_response[47:0]</obj_property>
+      <obj_property name="ObjectShortName">real_impulse_response[47:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/imag_impulse_response" type="array">
+      <obj_property name="ElementShortName">imag_impulse_response[47:0]</obj_property>
+      <obj_property name="ObjectShortName">imag_impulse_response[47:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ" type="array">
+      <obj_property name="ElementShortName">DIN_IQ[47:0]</obj_property>
+      <obj_property name="ObjectShortName">DIN_IQ[47:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/I_filt" type="array">
+      <obj_property name="ElementShortName">I_filt[23:0]</obj_property>
+      <obj_property name="ObjectShortName">I_filt[23:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/Q_filt" type="array">
+      <obj_property name="ElementShortName">Q_filt[23:0]</obj_property>
+      <obj_property name="ObjectShortName">Q_filt[23:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/loading_last" type="logic">
+      <obj_property name="ElementShortName">loading_last</obj_property>
+      <obj_property name="ObjectShortName">loading_last</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/s_axis_reload_tvalid" type="logic">
+      <obj_property name="ElementShortName">s_axis_reload_tvalid</obj_property>
+      <obj_property name="ObjectShortName">s_axis_reload_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fsm_actual" type="other">
+      <obj_property name="ElementShortName">fsm_actual</obj_property>
+      <obj_property name="ObjectShortName">fsm_actual</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/ND" type="logic">
+      <obj_property name="ElementShortName">ND</obj_property>
+      <obj_property name="ObjectShortName">ND</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_real_inst/s_axis_data_tvalid" type="logic">
+      <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/fir_imag_inst/s_axis_data_tvalid" type="logic">
+      <obj_property name="ElementShortName">s_axis_data_tvalid</obj_property>
+      <obj_property name="ObjectShortName">s_axis_data_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ" type="array">
+      <obj_property name="ElementShortName">DIN_IQ[47:0]</obj_property>
+      <obj_property name="ObjectShortName">DIN_IQ[47:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="vbus3083" type="vbus">
+      <obj_property name="label">Q</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[23]" type="logic">
+         <obj_property name="ElementShortName">[23]</obj_property>
+         <obj_property name="ObjectShortName">[23]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[22]" type="logic">
+         <obj_property name="ElementShortName">[22]</obj_property>
+         <obj_property name="ObjectShortName">[22]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[21]" type="logic">
+         <obj_property name="ElementShortName">[21]</obj_property>
+         <obj_property name="ObjectShortName">[21]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[20]" type="logic">
+         <obj_property name="ElementShortName">[20]</obj_property>
+         <obj_property name="ObjectShortName">[20]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[19]" type="logic">
+         <obj_property name="ElementShortName">[19]</obj_property>
+         <obj_property name="ObjectShortName">[19]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[18]" type="logic">
+         <obj_property name="ElementShortName">[18]</obj_property>
+         <obj_property name="ObjectShortName">[18]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[17]" type="logic">
+         <obj_property name="ElementShortName">[17]</obj_property>
+         <obj_property name="ObjectShortName">[17]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[16]" type="logic">
+         <obj_property name="ElementShortName">[16]</obj_property>
+         <obj_property name="ObjectShortName">[16]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[15]" type="logic">
+         <obj_property name="ElementShortName">[15]</obj_property>
+         <obj_property name="ObjectShortName">[15]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[14]" type="logic">
+         <obj_property name="ElementShortName">[14]</obj_property>
+         <obj_property name="ObjectShortName">[14]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[13]" type="logic">
+         <obj_property name="ElementShortName">[13]</obj_property>
+         <obj_property name="ObjectShortName">[13]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[12]" type="logic">
+         <obj_property name="ElementShortName">[12]</obj_property>
+         <obj_property name="ObjectShortName">[12]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[11]" type="logic">
+         <obj_property name="ElementShortName">[11]</obj_property>
+         <obj_property name="ObjectShortName">[11]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[10]" type="logic">
+         <obj_property name="ElementShortName">[10]</obj_property>
+         <obj_property name="ObjectShortName">[10]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[9]" type="logic">
+         <obj_property name="ElementShortName">[9]</obj_property>
+         <obj_property name="ObjectShortName">[9]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[8]" type="logic">
+         <obj_property name="ElementShortName">[8]</obj_property>
+         <obj_property name="ObjectShortName">[8]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[7]" type="logic">
+         <obj_property name="ElementShortName">[7]</obj_property>
+         <obj_property name="ObjectShortName">[7]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[6]" type="logic">
+         <obj_property name="ElementShortName">[6]</obj_property>
+         <obj_property name="ObjectShortName">[6]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[5]" type="logic">
+         <obj_property name="ElementShortName">[5]</obj_property>
+         <obj_property name="ObjectShortName">[5]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[4]" type="logic">
+         <obj_property name="ElementShortName">[4]</obj_property>
+         <obj_property name="ObjectShortName">[4]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[3]" type="logic">
+         <obj_property name="ElementShortName">[3]</obj_property>
+         <obj_property name="ObjectShortName">[3]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[2]" type="logic">
+         <obj_property name="ElementShortName">[2]</obj_property>
+         <obj_property name="ObjectShortName">[2]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="vbus3058" type="vbus">
+      <obj_property name="label">I</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[47]" type="logic">
+         <obj_property name="ElementShortName">[47]</obj_property>
+         <obj_property name="ObjectShortName">[47]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[46]" type="logic">
+         <obj_property name="ElementShortName">[46]</obj_property>
+         <obj_property name="ObjectShortName">[46]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[45]" type="logic">
+         <obj_property name="ElementShortName">[45]</obj_property>
+         <obj_property name="ObjectShortName">[45]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[44]" type="logic">
+         <obj_property name="ElementShortName">[44]</obj_property>
+         <obj_property name="ObjectShortName">[44]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[43]" type="logic">
+         <obj_property name="ElementShortName">[43]</obj_property>
+         <obj_property name="ObjectShortName">[43]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[42]" type="logic">
+         <obj_property name="ElementShortName">[42]</obj_property>
+         <obj_property name="ObjectShortName">[42]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[41]" type="logic">
+         <obj_property name="ElementShortName">[41]</obj_property>
+         <obj_property name="ObjectShortName">[41]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[40]" type="logic">
+         <obj_property name="ElementShortName">[40]</obj_property>
+         <obj_property name="ObjectShortName">[40]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[39]" type="logic">
+         <obj_property name="ElementShortName">[39]</obj_property>
+         <obj_property name="ObjectShortName">[39]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[38]" type="logic">
+         <obj_property name="ElementShortName">[38]</obj_property>
+         <obj_property name="ObjectShortName">[38]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[37]" type="logic">
+         <obj_property name="ElementShortName">[37]</obj_property>
+         <obj_property name="ObjectShortName">[37]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[36]" type="logic">
+         <obj_property name="ElementShortName">[36]</obj_property>
+         <obj_property name="ObjectShortName">[36]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[35]" type="logic">
+         <obj_property name="ElementShortName">[35]</obj_property>
+         <obj_property name="ObjectShortName">[35]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[34]" type="logic">
+         <obj_property name="ElementShortName">[34]</obj_property>
+         <obj_property name="ObjectShortName">[34]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[33]" type="logic">
+         <obj_property name="ElementShortName">[33]</obj_property>
+         <obj_property name="ObjectShortName">[33]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[32]" type="logic">
+         <obj_property name="ElementShortName">[32]</obj_property>
+         <obj_property name="ObjectShortName">[32]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[31]" type="logic">
+         <obj_property name="ElementShortName">[31]</obj_property>
+         <obj_property name="ObjectShortName">[31]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[30]" type="logic">
+         <obj_property name="ElementShortName">[30]</obj_property>
+         <obj_property name="ObjectShortName">[30]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[29]" type="logic">
+         <obj_property name="ElementShortName">[29]</obj_property>
+         <obj_property name="ObjectShortName">[29]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[28]" type="logic">
+         <obj_property name="ElementShortName">[28]</obj_property>
+         <obj_property name="ObjectShortName">[28]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[27]" type="logic">
+         <obj_property name="ElementShortName">[27]</obj_property>
+         <obj_property name="ObjectShortName">[27]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[26]" type="logic">
+         <obj_property name="ElementShortName">[26]</obj_property>
+         <obj_property name="ObjectShortName">[26]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[25]" type="logic">
+         <obj_property name="ElementShortName">[25]</obj_property>
+         <obj_property name="ObjectShortName">[25]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DIN_IQ[24]" type="logic">
+         <obj_property name="ElementShortName">[24]</obj_property>
+         <obj_property name="ObjectShortName">[24]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ" type="array">
+      <obj_property name="ElementShortName">DOUT_IQ[47:0]</obj_property>
+      <obj_property name="ObjectShortName">DOUT_IQ[47:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="vbus3181" type="vbus">
+      <obj_property name="label">Q OUT</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[23]" type="logic">
+         <obj_property name="ElementShortName">[23]</obj_property>
+         <obj_property name="ObjectShortName">[23]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[22]" type="logic">
+         <obj_property name="ElementShortName">[22]</obj_property>
+         <obj_property name="ObjectShortName">[22]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[21]" type="logic">
+         <obj_property name="ElementShortName">[21]</obj_property>
+         <obj_property name="ObjectShortName">[21]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[20]" type="logic">
+         <obj_property name="ElementShortName">[20]</obj_property>
+         <obj_property name="ObjectShortName">[20]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[19]" type="logic">
+         <obj_property name="ElementShortName">[19]</obj_property>
+         <obj_property name="ObjectShortName">[19]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[18]" type="logic">
+         <obj_property name="ElementShortName">[18]</obj_property>
+         <obj_property name="ObjectShortName">[18]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[17]" type="logic">
+         <obj_property name="ElementShortName">[17]</obj_property>
+         <obj_property name="ObjectShortName">[17]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[16]" type="logic">
+         <obj_property name="ElementShortName">[16]</obj_property>
+         <obj_property name="ObjectShortName">[16]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[15]" type="logic">
+         <obj_property name="ElementShortName">[15]</obj_property>
+         <obj_property name="ObjectShortName">[15]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[14]" type="logic">
+         <obj_property name="ElementShortName">[14]</obj_property>
+         <obj_property name="ObjectShortName">[14]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[13]" type="logic">
+         <obj_property name="ElementShortName">[13]</obj_property>
+         <obj_property name="ObjectShortName">[13]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[12]" type="logic">
+         <obj_property name="ElementShortName">[12]</obj_property>
+         <obj_property name="ObjectShortName">[12]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[11]" type="logic">
+         <obj_property name="ElementShortName">[11]</obj_property>
+         <obj_property name="ObjectShortName">[11]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[10]" type="logic">
+         <obj_property name="ElementShortName">[10]</obj_property>
+         <obj_property name="ObjectShortName">[10]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[9]" type="logic">
+         <obj_property name="ElementShortName">[9]</obj_property>
+         <obj_property name="ObjectShortName">[9]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[8]" type="logic">
+         <obj_property name="ElementShortName">[8]</obj_property>
+         <obj_property name="ObjectShortName">[8]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[7]" type="logic">
+         <obj_property name="ElementShortName">[7]</obj_property>
+         <obj_property name="ObjectShortName">[7]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[6]" type="logic">
+         <obj_property name="ElementShortName">[6]</obj_property>
+         <obj_property name="ObjectShortName">[6]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[5]" type="logic">
+         <obj_property name="ElementShortName">[5]</obj_property>
+         <obj_property name="ObjectShortName">[5]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[4]" type="logic">
+         <obj_property name="ElementShortName">[4]</obj_property>
+         <obj_property name="ObjectShortName">[4]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[3]" type="logic">
+         <obj_property name="ElementShortName">[3]</obj_property>
+         <obj_property name="ObjectShortName">[3]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[2]" type="logic">
+         <obj_property name="ElementShortName">[2]</obj_property>
+         <obj_property name="ObjectShortName">[2]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="vbus3156" type="vbus">
+      <obj_property name="label">I OUT</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[47]" type="logic">
+         <obj_property name="ElementShortName">[47]</obj_property>
+         <obj_property name="ObjectShortName">[47]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[46]" type="logic">
+         <obj_property name="ElementShortName">[46]</obj_property>
+         <obj_property name="ObjectShortName">[46]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[45]" type="logic">
+         <obj_property name="ElementShortName">[45]</obj_property>
+         <obj_property name="ObjectShortName">[45]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[44]" type="logic">
+         <obj_property name="ElementShortName">[44]</obj_property>
+         <obj_property name="ObjectShortName">[44]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[43]" type="logic">
+         <obj_property name="ElementShortName">[43]</obj_property>
+         <obj_property name="ObjectShortName">[43]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[42]" type="logic">
+         <obj_property name="ElementShortName">[42]</obj_property>
+         <obj_property name="ObjectShortName">[42]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[41]" type="logic">
+         <obj_property name="ElementShortName">[41]</obj_property>
+         <obj_property name="ObjectShortName">[41]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[40]" type="logic">
+         <obj_property name="ElementShortName">[40]</obj_property>
+         <obj_property name="ObjectShortName">[40]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[39]" type="logic">
+         <obj_property name="ElementShortName">[39]</obj_property>
+         <obj_property name="ObjectShortName">[39]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[38]" type="logic">
+         <obj_property name="ElementShortName">[38]</obj_property>
+         <obj_property name="ObjectShortName">[38]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[37]" type="logic">
+         <obj_property name="ElementShortName">[37]</obj_property>
+         <obj_property name="ObjectShortName">[37]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[36]" type="logic">
+         <obj_property name="ElementShortName">[36]</obj_property>
+         <obj_property name="ObjectShortName">[36]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[35]" type="logic">
+         <obj_property name="ElementShortName">[35]</obj_property>
+         <obj_property name="ObjectShortName">[35]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[34]" type="logic">
+         <obj_property name="ElementShortName">[34]</obj_property>
+         <obj_property name="ObjectShortName">[34]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[33]" type="logic">
+         <obj_property name="ElementShortName">[33]</obj_property>
+         <obj_property name="ObjectShortName">[33]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[32]" type="logic">
+         <obj_property name="ElementShortName">[32]</obj_property>
+         <obj_property name="ObjectShortName">[32]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[31]" type="logic">
+         <obj_property name="ElementShortName">[31]</obj_property>
+         <obj_property name="ObjectShortName">[31]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[30]" type="logic">
+         <obj_property name="ElementShortName">[30]</obj_property>
+         <obj_property name="ObjectShortName">[30]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[29]" type="logic">
+         <obj_property name="ElementShortName">[29]</obj_property>
+         <obj_property name="ObjectShortName">[29]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[28]" type="logic">
+         <obj_property name="ElementShortName">[28]</obj_property>
+         <obj_property name="ObjectShortName">[28]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[27]" type="logic">
+         <obj_property name="ElementShortName">[27]</obj_property>
+         <obj_property name="ObjectShortName">[27]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[26]" type="logic">
+         <obj_property name="ElementShortName">[26]</obj_property>
+         <obj_property name="ObjectShortName">[26]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[25]" type="logic">
+         <obj_property name="ElementShortName">[25]</obj_property>
+         <obj_property name="ObjectShortName">[25]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/DOUT_IQ[24]" type="logic">
+         <obj_property name="ElementShortName">[24]</obj_property>
+         <obj_property name="ObjectShortName">[24]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XrHr" type="array">
+      <obj_property name="ElementShortName">XrHr[23:0]</obj_property>
+      <obj_property name="ObjectShortName">XrHr[23:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XiHr" type="array">
+      <obj_property name="ElementShortName">XiHr[23:0]</obj_property>
+      <obj_property name="ObjectShortName">XiHr[23:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XrHi" type="array">
+      <obj_property name="ElementShortName">XrHi[23:0]</obj_property>
+      <obj_property name="ObjectShortName">XrHi[23:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/TB_ComplexFir/DUT_ComplexFir/XiHi" type="array">
+      <obj_property name="ElementShortName">XiHi[23:0]</obj_property>
+      <obj_property name="ObjectShortName">XiHi[23:0]</obj_property>
+      <obj_property name="Radix">REALRADIX</obj_property>
+      <obj_property name="radix_realType">SIGNEDFIXEDPOINTRADIX</obj_property>
+      <obj_property name="radix_fractionWidth">23</obj_property>
+      <obj_property name="radix_otherWidth">0</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+   </wvobject>
+</wave_config>

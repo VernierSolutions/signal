@@ -1,0 +1,16 @@
+Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
+| Date         : Sun Sep 24 11:50:43 2023
+| Host         : newtech-ThinkStation-D20 running 64-bit Ubuntu 20.04.4 LTS
+| Command      : upgrade_ip
+| Device       : xcku040-ffva1156-2-i
+------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'mem_coeffs'
+
+1. Summary
+----------
+
+SUCCESS in the conversion of mem_coeffs (xilinx.com:ip:blk_mem_gen:8.4 (Rev. 4)) to Vivado generation flows.
+
