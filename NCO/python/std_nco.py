@@ -34,7 +34,7 @@ def gen_lut(snr_bits, depth):
     # sin_lut = np.round((2**(snr_bits-1)) * np.sin(t))
     return [cos_lut, sin_lut]
 
-def NCO_std(FS, F, snr, bits_dither, bits_amp):
+def NCO_std(FS, F, snr, bits_dither, bits_amp, dec_factor):
     
     # 6.02 dB for each bit for SNR
     db_bit = 20*np.log10(2)
@@ -58,14 +58,15 @@ def NCO_std(FS, F, snr, bits_dither, bits_amp):
     # to add dither: ups the SFDR
     samples = int(np.round(FS / 1))
     seed = 2 ** B_acc - 1
-    psbr_phase = gen_psbr_samples(B_acc, samples, bits_dither, seed)
+    psbr_phase = gen_psbr_samples(B_acc, samples, bits_dither, seed, dec_factor=dec_factor)
     psbr_amp = gen_psbr_samples(snr_bits, samples, bits_amp, seed-25)
     
     # Gen idx for LUT addressing
     start = 0
     stop = FS / 1
     idx_acc = np.arange(start, stop, 1).astype(np.uint32)
-    idx_lut = (delta_phase * idx_acc + psbr_phase.astype(np.int32)) >> int_range
+    idx_lut = (delta_phase * idx_acc) >> int_range
+    idx_lut = idx_lut + psbr_phase # [0:len(idx_lut)];
     idx_lut[idx_lut < 0] = 2 ** B_lut + idx_lut[idx_lut < 0]
     idx_lut[idx_lut > 2**B_lut-1] = idx_lut[idx_lut > 2 ** B_lut-1] - 2 ** B_lut-1
     # Reading LUT for tone generation

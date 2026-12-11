@@ -20,11 +20,12 @@ def gen_psbr(l, taps, seed):
     return psbr
 
 # Gnerates a matrix with N samples from a psbr with length l
-def gen_psbr_samples(l, samples, bits, seed):
+def gen_psbr_samples(l, samples, bits, seed, dec_factor=1):
 
     # How many samples repeated the dither to avoid a triangular signal
     # and achieve a rectangular signal
-    dec_factor = 1
+    # dec_factor = 10
+    samples_ = np.copy(samples)
     samples = int(np.ceil(samples/dec_factor))
     if bits > 0:
         taps = poly[l-4] # To get the charasteristic polynomial
@@ -38,8 +39,10 @@ def gen_psbr_samples(l, samples, bits, seed):
         
         
         samples_signed = (samples_mtx.astype(np.int32) >> l-bits).astype(np.int8)
-        
-        return np.repeat(samples_signed.flatten()[0:samples], dec_factor)
+        samples_signed = np.round(samples_signed - np.mean(samples_signed)).astype(np.int8)
+        samples_signed[samples_signed == 16] = 0
+        samples_signed = np.repeat(samples_signed.flatten(), dec_factor)
+        return samples_signed[0:samples_]
     else:
         return 0
             
