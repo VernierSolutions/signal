@@ -36,7 +36,7 @@ begin
 
    
     gen_galois_cells: for i in WIDTH-1 downto 0 generate
-        -- Caso para celdas donde i < WIDTH-1 (tienen una celda a la izquierda)
+        -- Cells for i < WIDTH-1
         middle_cells: if i < WIDTH-1 generate
             cell_inst: galois_cell
                 port map 
@@ -48,14 +48,13 @@ begin
                 );
         end generate middle_cells;
 
-        -- Caso para la celda más significativa (i = WIDTH-1)
-        -- Aquí es donde conectas la "entrada" si no es un bucle cerrado total
+        -- Cell for i = WIDTH-1
         last_cell: if i = WIDTH-1 generate
             cell_inst: galois_cell
                 port map 
                 (
                     s => s_config(i),
-                    a => state(0),        -- O el bit de entrada que corresponda
+                    a => state(0),       
                     b => '0',
                     c => next_state(i)
                 );

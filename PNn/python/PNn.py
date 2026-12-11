@@ -7,6 +7,11 @@ Created on Sun May 17 03:19:18 2026
 """
 from numba import njit
 import numpy as np
+import os
+
+data_loc  = os.environ.get("DATA_LOCATION")
+poly_file = os.path.join(data_loc, 'taps_lfsr_4to32_bits.dat')
+poly     = np.loadtxt(poly_file, dtype=np.int32)
 
 def galois_lfsr(l, taps, seed): 
     d = 2**l
@@ -27,8 +32,7 @@ def galois_lfsr(l, taps, seed):
 def c_galois_lfsr(l, taps, seed):
     d = 2**l
     mask = d - 1
-    res = np.zeros(d, np.uint32)
-    # hres = np.array(res, str)
+    res = np.zeros(d, np.int32)
     res[0] = seed & mask
     # hres[0] = hex(seed)
     

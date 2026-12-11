@@ -9,6 +9,12 @@ Created on Sun Dec  6 08:21:24 2026
 import sympy as sp
 import numpy as np
 import math
+from signal_tools import gen_psbr, poly
+
+# PSBR Generation with caracherystic polynomial
+seed = np.uint32(0xFFFFFFFF)
+l = poly[12, 0]
+p = poly[12, 1]
 
 x_sym = sp.symbols('x')
 sp.init_printing(use_unicode=True)
@@ -16,7 +22,6 @@ fx_map  = ['cos(x)', 'sin(x)']
 fx_syms = [sp.cos(x_sym), sp.sin(x_sym)]
 
 def gen_lut(depth):
-    
     
     start = 0
     stop = 2*np.pi
@@ -26,7 +31,12 @@ def gen_lut(depth):
     sin_lut = np.round((2**(depth-1)) * np.sin(t))
     return [cos_lut, sin_lut]
 
-def NCO_std(FS, F, snr):
+def NCO_std(FS, F, snr, dither=False):
+    
+    B_acc = 32 # Phase acc. bits
+    if dither == True:
+        psbr = gen_psbr(l, p, seed)
+        psbr = psbr >> 14
     
     # 6.02 dB for each bit for SNR
     db_bit = 20*np.log10(2)
@@ -35,7 +45,7 @@ def NCO_std(FS, F, snr):
     nco_lut = gen_lut(B_lut)
     
     # Calculate phase step acc
-    B_acc = 32 # Phase acc. bits
+    
     delta_phase = np.uint32(np.floor((2**B_acc) * (F/FS)))
     
     delta_f = FS / (2**B_acc)
@@ -51,7 +61,7 @@ def NCO_std(FS, F, snr):
     idx_lut = (delta_phase * idx_acc) >> int_range
     
     # Reading LUT for tone generation
-    tone = nco_lut[1][idx_lut]
+    tone = nco_lut[1][idx_lut+psbr]
     
     print("Frequency out    = %.3e" % f_out)
     print("Delta frequenycy = %.3e" % delta_f)

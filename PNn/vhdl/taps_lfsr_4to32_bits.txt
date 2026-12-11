@@ -1,9 +1,9 @@
 ==========================================================================
-TABLA DE CONFIGURACIÓN DE TAPS (S_CONFIG) PARA LFSR GALOIS (4 A 32 BITS)
-Arquitectura: Desplazamiento a la Derecha | Conexión directa s_config(i)
+CONFIG TABLE FOR TAPS (S_CONFIG) FOR LFSR GALOIS (4 up to 32 BITS)
+Arquitectura: Shift to the righ
 ==========================================================================
 
-Regla de mapeo validada para tu hardware: Bit activo = Exponente - 1
+Mappoing rule: active Bit = Exponente - 1
 
 BITS   | PERÍODO MÁXIMO   | POLINOMIO                      | HEX (s_config)   | DECIMAL   
 ------------------------------------------------------------------------------------------

@@ -12,26 +12,28 @@ from matplotlib import pyplot as plt
 from scipy.signal import windows
 
 # Library for generate a PBSR with Galois LSFR
-from PNn import c_galois_lfsr
+from PNn import c_galois_lfsr, poly
 
+# Generates a PSBR of l bits with initial seed and config in taps array
 def gen_psbr(l, taps, seed):
     psbr = c_galois_lfsr(l, taps, seed)
     return psbr
 
 
+# Calc the SFDR of a signal
 def calc_sfdr(signal, fs, guard_bins=5):
     n = len(signal)
     win = windows.blackmanharris(n)
     spec_db = 20 * np.log10(np.abs(rfft(signal * win)) + 1e-15)
 
-    # Excluir DC (0 Hz) y bins cercanos
+    # DC excluded
     spec_search = spec_db.copy()
     spec_search[:guard_bins + 1] = -np.inf
 
     idx_fund = int(np.argmax(spec_search))
     fund_db = spec_search[idx_fund]
 
-    # Excluir el lóbulo principal alrededor del tono fundamental
+    # Main lobule excluded
     lo = max(0, idx_fund - guard_bins)
     hi = min(len(spec_search), idx_fund + guard_bins + 1)
     spec_search[lo:hi] = -np.inf

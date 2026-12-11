@@ -12,7 +12,7 @@ import std_nco
 
 # The test itself
 def test_std_nco(FS, F, SNR):
-    tone = std_nco.NCO_std(FS, F, SNR)
+    tone = std_nco.NCO_std(FS, F, SNR, dither=True)
     
     SFDR = signal_tools.calc_sfdr(tone, FS, guard_bins=5)
     print("SFDR             = %.3f" % SFDR[0])
