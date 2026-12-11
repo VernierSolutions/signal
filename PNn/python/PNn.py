@@ -11,16 +11,16 @@ import os
 
 data_loc  = os.environ.get("DATA_LOCATION")
 poly_file = os.path.join(data_loc, 'taps_lfsr_4to32_bits.dat')
-poly     = np.loadtxt(poly_file, dtype=np.int32)
+poly      = np.loadtxt(poly_file, dtype=np.int32)
 
-def galois_lfsr(l, taps, seed): 
-    d = 2**l
-    res = np.zeros(d, np.int32)
+def galois_lfsr(l, samples, taps, seed): 
+    # d = 2**l
+    res = np.zeros(samples, np.uint32)
     # hres = np.array(res, str)
     res[0] = seed
     # hres[0] = hex(seed)
     
-    for i in range(1, d):
+    for i in range(1, samples):
         bo_ = res[i-1] & 1
         bo = bo_ << (l - 1)
         xor_mask = (bo - bo_) & taps
@@ -29,20 +29,21 @@ def galois_lfsr(l, taps, seed):
     return res #, hres
 
 @njit
-def c_galois_lfsr(l, taps, seed):
+def c_galois_lfsr(l, samples, taps, seed):
     d = 2**l
     mask = d - 1
-    res = np.zeros(d, np.int32)
+    res = np.zeros(samples, np.uint32)
     res[0] = seed & mask
     # hres[0] = hex(seed)
     
-    for i in range(1, d):
+    for i in range(1, samples):
         bo_ = res[i-1] & 1
         bo = bo_ << (l - 1)
         xor_mask = (bo - bo_) & taps
         res[i] = (bo | ((res[i-1] >> 1) ^ xor_mask)) & mask
         # hres[i] = hex(res[i])
     return res #, hres
+
 
 '''
 seed = np.uint32(0xFFFFFFFF)

@@ -19,6 +19,32 @@ def gen_psbr(l, taps, seed):
     psbr = c_galois_lfsr(l, taps, seed)
     return psbr
 
+# Gnerates a matrix with N samples from a psbr with length l
+def gen_psbr_samples(l, samples, bits, seed):
+
+    # How many samples repeated the dither to avoid a triangular signal
+    # and achieve a rectangular signal
+    dec_factor = 1
+    samples = int(np.ceil(samples/dec_factor))
+    if bits > 0:
+        taps = poly[l-4] # To get the charasteristic polynomial
+        chunks = int(np.ceil(samples/2**l))
+        samples_mtx = np.zeros((chunks, samples)).astype(np.uint32)
+        samples_mtx[0] = c_galois_lfsr(l, samples, taps[1], seed)
+        for i in range(1, chunks):
+            # Last value generated from the psbr is used as the seed for the new chunk
+            seed = samples_mtx[i-1, samples-i-1]
+            samples_mtx[i] = c_galois_lfsr(l, samples, taps[1], seed)
+        
+        
+        samples_signed = (samples_mtx.astype(np.int32) >> l-bits).astype(np.int8)
+        
+        return np.repeat(samples_signed.flatten()[0:samples], dec_factor)
+    else:
+        return 0
+            
+    
+
 
 # Calc the SFDR of a signal
 def calc_sfdr(signal, fs, guard_bins=5):
@@ -47,6 +73,7 @@ def print_fft(FS, F, signal):
     t_axis = np.linspace(0, len(signal) / FS, len(signal))
     
     flat_top = windows.flattop(len(signal))
+    signal_plot = np.copy(signal)
     signal = signal * flat_top
     
     fft_y = 20 * np.log10(abs(fftshift(fft(signal*flat_top))))
@@ -68,5 +95,5 @@ def print_fft(FS, F, signal):
     plt.title("Frequencies at: F1 @ %.3f Hz, F2 @ %.3f Hz" % (f1, f2))
     
     plt.subplot(2,1,2)
-    plt.plot(t_axis, signal)
+    plt.plot(t_axis, signal_plot)
     plt.grid()
