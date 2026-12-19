@@ -34,13 +34,36 @@ def gen_lut(snr_bits, depth):
     # sin_lut = np.round((2**(snr_bits-1)) * np.sin(t))
     return [cos_lut, sin_lut]
 
-def NCO_std(FS, F, snr, bits_dither, bits_amp, dec_factor):
+def gen_idx_acc(B_acc, B_lut, phase_step, samples, bits_dither, seed, dec_factor):
+    
+    # Calculate how many bits of integer and decimal part
+    shift_int = np.uint32(B_acc - B_lut)
+    mask_dec  = np.uint32(2 ** shift_int - 1)
+    mask_int  = np.uint32(~mask_dec)
+    
+    # Samples generated from the NCO and from the PSBR in order to add dither: ups the SFDR
+    psbr_phase = gen_psbr_samples(B_acc, samples, bits_dither, seed, dec_factor=dec_factor)
+    
+    # Gen idx for LUT addressing
+    start = 0
+    stop = samples;
+    acc_no_dither = (np.arange(start, stop, 1).astype(np.uint32)) * phase_step
+    acc_dither = acc_no_dither + psbr_phase
+    
+    # Dec part from phase acc.
+    dec_part =  acc_dither & mask_dec 
+    # Integer part from phase acc.
+    idx_lut  = ((acc_dither & mask_int) >> shift_int).astype(np.uint32)
+    
+    return idx_lut, dec_part
+
+def NCO_std(FS, F, B_lut, snr, bits_dither, bits_amp, dec_factor, samples=int(2**20)):
     
     # 6.02 dB for each bit for SNR
     db_bit = 20*np.log10(2)
     snr_bits = int(np.ceil(snr / db_bit))
     # Gen Sin/Cos LUT
-    B_lut  = 16 # np.ceil(snr/ db_bit)
+    # B_lut  = 14 # np.ceil(snr/ db_bit)
     nco_lut = gen_lut(snr_bits, B_lut)
     
     B_acc = 32 # Phase acc. bits
@@ -51,30 +74,13 @@ def NCO_std(FS, F, snr, bits_dither, bits_amp, dec_factor):
     delta_f = FS / (2**B_acc)
     f_out = FS * delta_phase/(2**B_acc)
     
-    # Calculate how many bits of integer and decimal part
-    int_range = int(B_acc - B_lut)
-    
-    # Samples generated from the NCO and from the PSBR in order
-    # to add dither: ups the SFDR
-    samples = int(np.round(FS / 1))
     seed = 2 ** B_acc - 1
-    psbr_phase = gen_psbr_samples(B_acc, samples, bits_dither, seed, dec_factor=dec_factor)
-    psbr_amp = gen_psbr_samples(snr_bits, samples, bits_amp, seed-25)
+    idx_lut, resto = gen_idx_acc(B_acc, B_lut, delta_phase, samples, bits_dither, seed, dec_factor=dec_factor)
     
-    # Gen idx for LUT addressing
-    start = 0
-    stop = FS / 1
-    idx_acc = np.arange(start, stop, 1).astype(np.uint32)
-    idx_lut = (delta_phase * idx_acc) >> int_range
-    idx_lut = idx_lut + psbr_phase # [0:len(idx_lut)];
-    idx_lut[idx_lut < 0] = 2 ** B_lut + idx_lut[idx_lut < 0]
-    idx_lut[idx_lut > 2**B_lut-1] = idx_lut[idx_lut > 2 ** B_lut-1] - 2 ** B_lut-1
-    # Reading LUT for tone generation
-    # phase_ditter = np.zeros_like(idx_lut)
-    # phase_ditter = idx_lut+psbr_phase
-    # phase_ditter[phase_ditter > 2**B_lut-1] = 2**B_lut - 2**phase_ditter[phase_ditter > 2**B_lut-1] - 1
+    psbr_amp = 0 # gen_psbr_samples(snr_bits, samples, bits_amp, seed-25)
+    
     tone = nco_lut[1][idx_lut]
-    tone_amp_dither = tone + psbr_amp
+    tone_amp_dither = tone + (psbr_amp / 2**16)
     
     print("Frequency out    = %.3e" % f_out)
     print("Delta frequenycy = %.3e" % delta_f)

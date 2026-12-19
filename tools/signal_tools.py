@@ -38,15 +38,14 @@ def gen_psbr_samples(l, samples, bits, seed, dec_factor=1):
             samples_mtx[i] = c_galois_lfsr(l, samples, taps[1], seed)
         
         
-        samples_signed = (samples_mtx.astype(np.int32) >> l-bits).astype(np.int8)
-        samples_signed = np.round(samples_signed - np.mean(samples_signed)).astype(np.int8)
-        samples_signed[samples_signed == 16] = 0
+        mask_dither = np.uint32(2 ** bits - 1)
+        samples_signed = (samples_mtx & mask_dither).astype(np.int32)
+        samples_signed = (samples_signed << l - bits) >> (l - bits)
         samples_signed = np.repeat(samples_signed.flatten(), dec_factor)
         return samples_signed[0:samples_]
     else:
         return 0
             
-    
 
 
 # Calc the SFDR of a signal
